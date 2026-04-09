@@ -1,0 +1,23 @@
+{
+  "name": "gunjosa",
+  "version": "1.0.0",
+  "description": "Gunjosa — React + Node + MongoDB sports store.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "dev:all": "npm run dev -w server",
+    "build:server": "npm run build -w server",
+    "build:client": "npm run build -w client",
+    "build": "npm run build:server && npm run build:client"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ]
+}

@@ -1,0 +1,162 @@
+Products Object (Data)
+        ↓
+Loop through array (forEach)
+        ↓
+Create product card (HTML)
+        ↓
+Show on webpage (#product-list)
+        ↓
+User clicks "Add to Cart"
+        ↓
+Find product by ID
+        ↓
+Show alert (or add to cart array)
+
+
+
+
+
+
+
+HTML
+Structure & Styling:
+Uses HTML5 for structure.
+Leverages Bootstrap 5 for responsive design, grid system, and pre-styled components.
+Includes Bootstrap Icons for visual elements.
+Links to custom CSS (gunjosastyling.css) for unique branding and design.
+Uses Google Fonts for typography.
+
+Navigation:
+A fixed-top navigation bar with links to different sections (Home, Cricket, Football, Gym, About, Contact).
+Includes a Cart button with an item count and a Login button that triggers a modal.
+
+Content Sections:
+Hero Section: Welcomes users with a title, description, and call-to-action buttons to shop categories.
+Product Sections (Cricket, Football, Gym): Dedicated sections for each sport, designed to dynamically load product listings.
+About Section: Provides information about the store, highlighting premium quality, authentic brands, and expert support.
+
+Contact Section: Features a contact form and store information (address, phone, email, hours).
+
+Interactive Elements (Modals):
+Product Modal: To display detailed information about individual products.
+Login Modal: For user authentication (username, password, remember me, forgot password/sign up links).
+Cart Modal: To show items added to the shopping cart, total price, and a checkout button.
+Scripting:
+Includes Bootstrap's JavaScript bundle for component functionality.
+Links to a custom JavaScript file (gunjosajs.js) which is expected to handle dynamic content loading (products), cart logic, and other interactive features.
+In essence, it's a well-structured, responsive web page for an online sports equipment store, ready for dynamic content and user interaction via JavaScript.
+
+
+Key Components & Functionality
+Product Data Management:
+
+products Object: Stores all product information, categorized by sport (cricket, football, gym). Each product has an id, name, brand, price, image, description, and category.
+getAllProducts(): A helper function to retrieve all products across all categories.
+Application Initialization (DOMContentLoaded):
+
+Ensures the entire HTML document is loaded before executing JavaScript.
+Calls initializeElements(), loadProducts(), setupEventListeners(), setupSmoothScrolling(), and setupAnimations() to set up the page.
+DOM Element Initialization (initializeElements()):
+
+Identifies and stores references to key HTML elements (e.g., product containers, modal elements, cart count display) for efficient manipulation.
+Product Display (loadProducts(), createProductCard()):
+
+loadProducts(): Iterates through the products data and dynamically creates product cards for each item.
+createProductCard(product): Generates the HTML structure for a single product card, including its image, name, brand, price, description, and a "View Details" button.
+Product Details Modal (showProductDetails(productId)):
+
+When a "View Details" button is clicked, this function finds the corresponding product.
+Populates a Bootstrap modal with the product's detailed information (image, brand, category, price, description).
+Includes an "Add to Cart" button within the modal.
+Shopping Cart Functionality:
+
+cart Array: A global array that stores items currently in the user's shopping cart.
+priceToNumber(priceStr): Converts a formatted price string (e.g., "₹24,999") into a numerical value for calculations.
+updateCartCount(): Updates the numerical display of items in the cart icon.
+addToCart(productId): Adds a product to the cart array. If the product is already in the cart, it increments the quantity; otherwise, it adds a new item.
+changeQty(index, delta): Adjusts the quantity of a specific item in the cart (increment or decrement).
+removeFromCart(index): Removes an item from the cart.
+renderCart(): Dynamically generates and updates the HTML content of the shopping cart modal, displaying items, quantities, and the total price.
+showCart(): Displays the shopping cart modal.
+User Interface Enhancements:
+
+setupEventListeners(): Manages various event listeners:
+Contact Form Submission: Displays an alert upon submission and resets the form.
+Navbar Scroll Effect: Adds a bg-dark class to the navbar when the user scrolls down, changing its appearance.
+setupSmoothScrolling(): Implements smooth scrolling behavior when navigation links are clicked, providing a better user experience.
+setupAnimations(): Applies fade-in and slide-up animations to sections as they become visible in the viewport using IntersectionObserver.
+Login Functionality (setupLoginForm()):
+
+Handles the submission of the login form.
+Performs basic validation (checks for empty username/password).
+Simulates a login success, displays an alert, closes the login modal, and updates the login button text to "LOGGED IN".
+Bootstrap Integration (initializeBootstrapComponents()):
+
+Initializes Bootstrap's JavaScript components like tooltips and popovers, if present on the page.
+Placeholder/Future Functionality:
+showLoading(container): A function to display a loading spinner, useful for asynchronous operations.
+searchProducts(query): A placeholder for future product search capabilities.
+filterProducts(category): A placeholder for future product filtering by category.
+subscribeNewsletter(email): A placeholder for newsletter subscription functionality.
+This script effectively manages the dynamic content and interactive elements of the GUNJOSA Sports Store, providing a responsive and engaging user experience.
+
+
+
+
+Key Sections & Features
+CSS Variables (:root)
+
+Purpose: Defines a set of custom properties (variables) for colors, making it easy to maintain and update the theme.
+Examples: --primary-color (blue), --dark-bg (dark background), --light-text (white text).
+Global Styles (*, body)
+
+* (Universal Selector): Resets default browser margins and paddings, and sets box-sizing to border-box for consistent layout.
+body: Sets the default font family, line height, smooth scrolling, and applies the dark background and light text colors defined in variables.
+Navigation Bar (.navbar, .navbar-brand, .nav-link)
+
+Styling: Features a semi-transparent dark background with a blur effect (backdrop-filter), a bottom border, and smooth transitions.
+Brand: The .navbar-brand uses a custom font (Bebas Neue), increased font size, and letter spacing. It includes a .brand-accent for a red "G" and "O" in the logo, using Noto Sans JP and font-weight: 700.
+Links: Navigation links are uppercase, bold, and change color to accent-color on hover.
+Hero Section (.hero-section, .hero-title, .hero-buttons)
+
+Background: Features a full-height section with a background image and a dark overlay, fixed to the viewport.
+Text: Large, bold, uppercase hero-title with text shadow, and a descriptive hero-description.
+Animations: Uses fadeInUp animation for text and buttons, and fadeInLeft/fadeInRight for other elements, creating a dynamic entrance effect.
+Buttons: Styled with distinct primary and outline styles, including hover effects for visual feedback and subtle transformations.
+Section Styling (section, .section-title, .section-subtitle)
+
+Padding: Consistent vertical padding for all sections.
+Backgrounds: section-dark and section-light classes apply different background colors from the variables.
+Titles: Large, bold, uppercase section-title with a dynamic underline effect (::after pseudo-element) and a descriptive section-subtitle.
+Product Cards (.product-card)
+
+Design: Dark background, rounded borders, and shadow effects.
+Interactivity: Features a translateY and box-shadow effect on hover, along with a scale effect for the product image.
+Content: Includes styles for card-title, brand, price, and a full-width call-to-action button.
+Feature Cards (.feature-card)
+
+Design: Similar dark background and border styling to product cards.
+Interactivity: On hover, the card changes to the primary-color background, and the icon (<i>) scales up and changes color.
+Contact Form & Info (.contact-form, .contact-info)
+
+Form Controls: Input fields have a dark background, custom borders, and a focus state that highlights with the primary-color.
+Contact Info: A dedicated section for contact details with a dark background and clear headings.
+Footer (.footer-dark)
+
+Styling: Dark background with a top border, consistent with the theme.
+Modal Styling (.modal-content, .modal-header, .modal-body)
+
+Design: Dark background, rounded borders, and consistent text styling for modal pop-ups.
+Responsive Design (@media queries)
+
+Adaptability: Adjusts font sizes, button widths, and section padding for smaller screens (max-width: 768px and 576px) to ensure a good user experience on mobile devices.
+Custom Scrollbar (::-webkit-scrollbar)
+
+Aesthetics: Styles the scrollbar to match the dark theme, using primary-color for the thumb.
+Loading Animation (.loading)
+
+Feedback: Provides basic styling for a loading state, including a spinner and muted text.
+Custom Text Styles (.welcome-text, .welcome, .gunjosa, .gunjosa-accent)
+
+Specific Elements: Defines unique font styles and sizes for "Welcome" and "GUNJOSA" text, with the .gunjosa-accent class providing a red accent for specific letters, similar to the navbar brand.
+
